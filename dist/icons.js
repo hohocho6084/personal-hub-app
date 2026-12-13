@@ -1,0 +1,26 @@
+const paths={
+ grid:'M3 4a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM14 4a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1zM3 15a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM14 15a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1z',
+ calendar:'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2M7 3v4m10-4v4M3 10h18M8 14h.1m4 0h.1m4 0h.1M8 17h.1m4 0h.1',
+ wallet:'M19 8V5q0-2-2-2L5 5Q2.5 5.5 3 8v10q0 2 2 2h14q2 0 2-2V9q0-1-2-1H5Q3 8 3 7M21 12h-4a2 2 0 0 0 0 4h4',
+ task:'M21 11v7q0 3-3 3H6q-3 0-3-3V6q0-3 3-3h10M8 11l4 4 9-10',
+ settings:'m9 4 1-2h4l1 2 2 1 2.5-.2 2 3.5-1.4 2.5V13l1.4 2.5-2 3.5-2.5-.2-2 1.2-1 2h-4l-1-2-2-1.2-2.5.2-2-3.5L4 13v-2.2L2.5 8.3l2-3.5L7 5ZM15.6 12a3.6 3.6 0 1 1-7.2 0 3.6 3.6 0 0 1 7.2 0',
+ compare:'M9 4H5q-2 0-2 2v12q0 2 2 2h4m6-16h4q2 0 2 2v12q0 2-2 2h-4M12 2v20',
+ search:'M17.5 10.5a7.3 7.3 0 1 1-14.6 0 7.3 7.3 0 1 1 14.6 0ZM16 16l5 5',
+ bell:'M4 17h16q1-1-1-3l-1-2V9a6 6 0 1 0-12 0v3l-1 2q-2 2-1 3M10 20q2 3 4 0',
+ down:'m6 9 6 6 6-6',left:'m15 6-6 6 6 6',right:'m9 6 6 6-6 6',plus:'M12 4v16M4 12h16',x:'M6 6l12 12M6 18 18 6',check:'m5 12 4.5 4.5L19 7',
+ more:'M3 12h.2M12 12h.2M21 12h.2',trash:'M3 6h18M5 6l1 15h12l1-15M9 6V3h6v3M10 10v7m4-7v7',
+ edit:'M15 5l4 4M4 15 17 2l5 5-13 13-6 1z',
+ note:'M4 5q0-2 2-2h12q2 0 2 2v10l-6 6H6q-2 0-2-2zM14 21v-6h6M8 8h8M8 12h4',
+ cup:'M3 8h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6zM17 9h1a3 3 0 0 1 0 6h-1M6 3v2m4-2v2m4-2v2',
+ food:'M3 3v6q0 3 3.5 3T10 9V3M6.5 3v18M20 3q-5 2-5 11h5M20 3v18',
+ bag:'M5 7h14l2 14H3zM9 10V6a3 3 0 0 1 6 0v4',
+ bus:'M5 17V6q0-3 3-3h8q3 0 3 3v11q0 2-2 2H7q-2 0-2-2M5 11h14M8 15h.1m7.9 0h.1M7 19v2m10-2v2M10 6h4',
+ house:'M3 11l9-8 9 8M5 10v11h14V10M10 21v-7h4v7',
+ plane:'M2 13 21 3l-6 18-4-7zM11 14 21 3',
+ coin:'M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0ZM6.5 9l3 7 2.5-7 2.5 7 3-7M6 12h12',
+ star:'m12 2 3 6.5 7 1-5 5 1 7-6-3.5-6 3.5 1-7-5-5 7-1Z',
+ export:'M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5',import:'M4 15v5h16v-5M12 15V3M7 8l5-5 5 5',
+ clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2',
+ chart:'M3 20h18M6 16V9m6 7V4m6 12V7'
+}
+function icon(name,size=20){return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="${name==='more'?3.7:1.8}" aria-hidden="true"><path d="${paths[name]}"/></svg>`}

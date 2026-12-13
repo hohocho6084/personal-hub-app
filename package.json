@@ -1,0 +1,11 @@
+{
+  "name": "personal-hub-local",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node scripts/start.mjs",
+    "test": "node --check dist/icons.js && node --check dist/data.js && node --check dist/hub.js && node --check dist/widgets.js && node scripts/test.mjs",
+    "verify": "node scripts/verify.mjs"
+  },
+  "engines": {"node": ">=22"}
+}
