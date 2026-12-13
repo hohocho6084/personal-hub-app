@@ -18,7 +18,8 @@
 .widget-month .cal-top b{font-size:1.125rem}
 .widget-month .cal-top .icon{width:32px;height:32px}
 .widget-month .weekday{margin-bottom:5px}
-.widget-month .mini .date-cell{height:36px;font-size:.92rem}
+.widget-month{container-type:inline-size}
+.widget-month .mini .date-cell{height:clamp(36px,7cqw,84px);font-size:.92rem}
 .widget-month .date-cell[data-selected] .date-num{background:var(--blue);color:#fff}
 .widget-budget .budget-bar{margin:16px 0 12px}
 .big-rate{font-size:2rem;color:var(--blue);letter-spacing:-.05em}
