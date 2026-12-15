@@ -19,7 +19,7 @@ const income=['급여','용돈','부수입','기타']
 const uid=()=>crypto.randomUUID()
 const backupKey='hub-v1'
 function samples(){
- let data={version:1,events:[],ledger:[],tasks:[],budgets:{},name:'조성호',weekStart:0,seen:''}
+ let data={version:1,events:[],ledger:[],tasks:[],budgets:{},name:'',weekStart:0,seen:''}
  const event=(n,time,end,title,cat,memo='')=>data.events.push({id:uid(),title,cat,date:shift(today,n),time,end,memo,sample:true})
  event(0,'09:30','10:30','주간 프로젝트 미팅','업무','이번 주 진행 상황과 다음 배포 일정 공유')
  event(0,'12:00','13:00','지훈이와 점심 약속','약속','성수동 파스타집')
@@ -53,11 +53,11 @@ function samples(){
 function clean(raw){
  const bad=()=>{throw Error('올바른 Personal Hub 백업 파일을 선택해 주세요.')}
  if(!raw||raw.version!==1||!raw.budgets||typeof raw.budgets!=='object'||Array.isArray(raw.budgets))bad()
- let ids=new Set(),data={version:1,budgets:{},name:'조성호',weekStart:raw.weekStart===1?1:0,seen:''}
+ let ids=new Set(),data={version:1,budgets:{},name:'',weekStart:raw.weekStart===1?1:0,seen:''}
  function str(s,n,min=0){if(typeof s!=='string'||s.length>n||s.trim().length<min)bad();return s}
  function amt(n){if(!Number.isSafeInteger(n)||n<1||n>99999999999)bad();return n}
  function date(d){if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||d<'1900-01-01'||d>'9999-12-31'||!isFinite(at(d))||key(at(d))!==d)bad();return d}
- data.name=str(raw.name,20,1)
+ data.name=str(raw.name??'',20,0)
  data.seen=str(raw.seen||'',25000)
  for(const [m,v] of Object.entries(raw.budgets)){date(m+'-01');data.budgets[m]=amt(v)}
  for(let group of ['tasks','events','ledger']){

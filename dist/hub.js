@@ -46,7 +46,7 @@ function side(){
  <nav>${Object.keys(nav).slice(0,4).map(p=>navlink(p)).join('')}</nav>
  <div id="mini">${calendar(mini,true)}</div>
  <div class="side-bottom">${navlink('compare')}${navlink('settings')}
- ${btn('profile','<img src="./avatar.svg" alt="" width="38" height="38"><b>'+esc(db.name)+'</b>'+icon('down',16),'profile','프로필 설정')}</div></aside>`
+ ${btn('profile','<img src="./avatar.svg" alt="" width="38" height="38"><b>'+esc(db.name||'이름 설정')+'</b>'+icon('down',16),'profile','프로필 설정')}</div></aside>`
 }
 function mobileNav(){
  return '<nav class="mobile-nav">'+navlink('home',true)+navlink('calendar',true)+btn('quick',icon('plus',25),'primary','빠른 등록')+navlink('finance',true)+btn('more',icon('more',22)+'더보기','nav-item '+(['tasks','compare','settings'].includes(page)?'active':''))+'</nav>'
@@ -102,7 +102,7 @@ function hero(){
  let name=/^[가-힣]{3}$/.test(db.name)?db.name.slice(1):db.name
  let e=eventList(db,today).length,t=tasksFor(today).filter(t=>!t.done).length
  const summary=e||t?btn('go:calendar',icon('calendar',17)+'일정 <b>'+e+'개</b>','inline')+'<span class="divider"></span>'+btn('go:tasks/'+today+'/task',icon('task',17)+'남은 할 일 <b>'+t+'개</b>','inline'):'오늘은 예정된 일정과 할 일이 없어요.'
- return '<section class="hero"><div><div class="hero-date">'+dateAndTime()+'</div><h2>안녕하세요, '+esc(name)+'님!</h2><p>'+summary+'</p></div></section>'
+ return '<section class="hero"><div><div class="hero-date">'+dateAndTime()+'</div><h2>안녕하세요'+(name?', '+esc(name)+'님':'')+'!</h2><p>'+summary+'</p></div></section>'
 }
 function curve(a){
  return a.map(([x,y],i)=>{
@@ -173,7 +173,7 @@ function tasksPage(){
 function settings(){
  const ex=['events','ledger','tasks'].some(k=>db[k].some(t=>t.sample))
  return `<div class="stack"><section class="card prefs">${head('기본 설정')}
- ${btn('profile','프로필 이름 <span>'+esc(db.name)+icon('right',16)+'</span>','pref')}
+ ${btn('profile','프로필 이름 <span>'+esc(db.name||'설정 안 함')+icon('right',16)+'</span>','pref')}
  <label class="pref">한 주의 시작<select id="weekStart"><option value="0">일요일</option><option value="1" ${db.weekStart?'selected':''}>월요일</option></select></label>
  </section>
  <section class="card prefs">${head('데이터 백업')}<p>일정 ${db.events.length}개 · 거래 ${db.ledger.length}건 · 메모와 할 일 ${db.tasks.length}개</p>
