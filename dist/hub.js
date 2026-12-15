@@ -94,7 +94,7 @@ function txRow(t,home=false){
  return btn('edit:ledger:'+t.id,'<span class="bubble '+color+'">'+icon(name,20)+'</span><span class="tx-text"><b class="clip">'+esc(t.title)+'</b><small>'+t.cat+(home?' · '+labelDate(t.date):'')+'</small></span><strong class="'+(t.type==='in'?'gain':'')+'">'+(t.type==='in'?'+':'−')+money(t.amount)+'</strong>','tx-row')
 }
 function head(title,action='',extra=''){
- const pictograms={'오늘 일정':'calendar','내일 일정':'calendar','오늘 할 일':'task','내일 할 일':'task','이번 달 지출':'chart','최근 거래':'wallet','최근 지출':'wallet','최근 수입':'coin','예산 현황':'coin','카테고리별 지출':'chart','메모':'note','중요 메모':'star','다가오는 일정':'clock','수입과 지출':'wallet','기본 설정':'settings','데이터 백업':'export','예시 데이터':'grid','거래 내역':'wallet','내 기록':'note'}
+ const pictograms={'오늘 일정':'calendar','방문 통계':'chart','내일 일정':'calendar','오늘 할 일':'task','내일 할 일':'task','이번 달 지출':'chart','최근 거래':'wallet','최근 지출':'wallet','최근 수입':'coin','예산 현황':'coin','카테고리별 지출':'chart','메모':'note','중요 메모':'star','다가오는 일정':'clock','수입과 지출':'wallet','기본 설정':'settings','데이터 백업':'export','예시 데이터':'grid','거래 내역':'wallet','내 기록':'note'}
  const type=pictograms[title]
  return '<div class="card-top"><h2>'+(type?'<span class="section-icon '+type+'">'+icon(type,19)+'</span>':'')+title+'</h2>'+extra+action+'</div>'
 }
@@ -180,7 +180,10 @@ function settings(){
  <p>기록과 위젯 배치는 이 브라우저에만 저장됩니다. 다른 기기로 옮기려면 JSON 파일을 내보내세요. 가져오기는 이 개선판에서 만든 백업만 지원합니다.</p>
  <div class="actions">${btn('export',icon('export',18)+'내보내기','primary')}${btn('import',icon('import',18)+'가져오기','outline')}<input type="file" id="file" hidden accept=".json,application/json"></div></section>
  <section class="card prefs">${head('예시 데이터')}<p>처음 방문했을 때 제공된 예시입니다. 직접 작성하거나 내용을 수정한 기록은 유지됩니다.</p>
- ${ex?btn('clear','예시만 삭제','outline'):btn('seed','예시 다시 추가','outline')}</section></div>`
+ ${ex?btn('clear','예시만 삭제','outline'):btn('seed','예시 다시 추가','outline')}</section>
+ <section class="card prefs">${head('방문 통계')}<p>서비스 개선을 위해 Google 애널리틱스 쿠키로 방문 통계를 수집합니다. 열어 본 화면, 기록 추가와 위젯 편집 같은 기능 사용 여부, 들어온 경로, 대략적인 접속 지역과 기기 정보가 Google에 전송됩니다.</p>
+ <p>일정 제목, 금액, 메모, 이름 등 입력한 내용은 전송하지 않습니다.</p>
+ <label class="pref">통계 수집<select id="stats"><option value="on">허용</option><option value="off" ${statsOn()?'':'selected'}>거부</option></select></label></section></div>`
 }
 const studies=[
  {name:'대시보드',page:'home',old:'상단 메뉴와 요약 카드, 하단 버튼에서 캘린더로 가는 경로가 겹칩니다. 백업이 일상 기록과 같은 비중을 차지합니다.',plan:'자주 쓰는 화면은 고정 메뉴에, 새 기록은 빠른 등록에 모았습니다. 백업을 설정으로 옮겨 첫 화면에서 일정과 지출을 함께 확인할 수 있습니다. 위젯 편집에서 자주 보는 항목만 남기거나 순서를 바꿀 수 있습니다. 일정의 시작과 끝, 남은 할 일도 한눈에 구분할 수 있습니다.',test:'빠른 등록에서 할 일을 추가한 뒤 대시보드에서 완료해 보세요. 남은 개수가 즉시 바뀝니다.'},
@@ -211,6 +214,7 @@ function render(){
  document.title=nav[page][0]+' · Personal Hub'
  $('#app').dataset.page=page
  $('#app').innerHTML=side()+'<main>'+topbar()+(warning?'<div class="warning">'+warning+'</div>':'')+(page!=='home'?'<h1 class="mobile-title">'+nav[page][0]+'</h1>':'')+({home:dashboard,calendar:calendarPage,finance:financePage,tasks:tasksPage,settings,compare})[page]()+'</main>'+mobileNav()
+ trackScreen(page,document.title)
 }
 function modal(title,body,kind='',reuse=false){
  if(!dialog.open){returnTarget=document.activeElement;$('#toast').classList.remove('show')}
@@ -264,6 +268,7 @@ function saveItem(f){
  if(group==='ledger')Object.assign(t,{amount:Number(v.amount),type:v.type,cat:v.cat})
  let updated={...db,[group]:[t,...db[group].filter(a=>a.id!==t.id)]}
  if(!save(updated))return
+ if(!v.id)track('record_add',{record_type:group})
  close()
  let dest=({events:'calendar',ledger:'finance',tasks:'tasks'})[group]
  let url=dest+'/'+t.date
@@ -326,7 +331,7 @@ function steps(action){
  }
  if(cmd==='budget')return modal(ym(date)+' 예산 설정','<form id="budget">'+input('월 예산 (원)','amount',totals(db,date).budget,'autofocus inputmode="numeric" type="number" min="1" step="1" max="99999999999" required')+footer()+'</form>')
  if(cmd==='profile')return modal('프로필 설정','<form id="profile">'+input('이름','name',db.name,'required maxlength="20" autofocus')+'<div class="error" role="alert"></div>'+footer()+'</form>')
- if(cmd==='export')return download()
+ if(cmd==='export'){track('backup_export');return download()}
  if(cmd==='import')return $('#file').click()
  if(cmd==='clear')return confirmAction('예시 데이터 삭제','직접 추가하거나 내용을 수정한 기록은 그대로 남습니다. 예시만 삭제할까요?','clear-yes','예시 삭제')
  if(['clear-yes','seed','recover'].includes(cmd)){
@@ -335,7 +340,7 @@ function steps(action){
  let extra=samples()
  for(let k of ['events','ledger','tasks'])data[k]=cmd==='seed'?[...db[k],...extra[k]]:db[k].filter(t=>!t.sample)
  }
- if(save(data)){undo=null;close();render();notify(cmd==='recover'?'백업을 복원했어요.':cmd==='seed'?'예시를 추가했어요.':'예시를 삭제했어요.')}
+ if(save(data)){if(cmd==='clear-yes')track('sample_clear');undo=null;close();render();notify(cmd==='recover'?'백업을 복원했어요.':cmd==='seed'?'예시를 추가했어요.':'예시를 삭제했어요.')}
  }
 }
 document.addEventListener('click',e=>{
@@ -361,6 +366,7 @@ document.addEventListener('change',async e=>{
  let cat=el.value
  go('finance/'+date+'/'+filter+'/'+cat)
  }
+ if(el.id==='stats'){setStats(el.value==='on');render();notify(statsOn()?'방문 통계 수집을 허용했어요.':'방문 통계를 수집하지 않아요.')}
  if(el.id==='weekStart'){save({...db,weekStart:+el.value});render()}
  if(el.id==='file'&&el.files[0]){
  const file=el.files[0];el.value=''
@@ -379,3 +385,4 @@ window.addEventListener('storage',e=>{
 })
 render()
 startClock()
+statsNotice()

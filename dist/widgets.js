@@ -125,7 +125,7 @@ function saveNote(form){
  const title=form.elements.title.value.trim()
  if(!title)return
  const note={id:uid(),kind:'note',title,memo:'',date:today,done:false,star:false}
- if(save({...db,tasks:[note,...db.tasks]})){render();notify('메모를 저장했어요.')}
+ if(save({...db,tasks:[note,...db.tasks]})){track('record_add',{record_type:'tasks'});render();notify('메모를 저장했어요.')}
 }
 
 function applyWidgets(next,feedback='',allowUndo=false,focusId=''){
@@ -173,7 +173,9 @@ function showOptions(id){
   '</div><h3>순서</h3><div class="positions">'+direction.map((label,i)=>btn('widget-move:'+id+':'+targets[i],label,'outline','',targets[i]<0||targets[i]>=list.length||targets[i]===idx?'disabled':'')).join('')+
   '</div>'+btn('widget-remove:'+id,'대시보드에서 제거','remove-line')+'<p>기록은 유지되며 언제든 다시 추가할 수 있어요.</p>','widget-dialog options')
 }
+const trackedWidgets={'widget-edit':'widget_edit_open','widget-add':'widget_add','widget-remove':'widget_remove','widget-size':'widget_resize','widget-move':'widget_move'}
 function widgetAction(cmd,id,arg){
+ if(trackedWidgets[cmd])track(trackedWidgets[cmd],widgetTypes[id]?{widget:id}:{})
  const list=currentWidgets()
  switch(cmd){
  case 'widget-edit':
